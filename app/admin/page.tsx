@@ -2,8 +2,10 @@ import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import LogoutButton from "./LogoutButton";
+import { connection } from "next/server";
 
 export default async function AdminPage() {
+    await connection();
   const cookieStore = await cookies();
 
   const supabase = createServerClient(
